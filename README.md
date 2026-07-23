@@ -1,12 +1,16 @@
 # Golden Thread
 
-Ce dépôt porte la manière dont notre équipe développe avec des agents IA :
+Ce dépôt porte la manière dont une équipe développe avec des agents IA :
 une pratique explicite, partageable et améliorable.
+
+Golden Thread est une **discipline de continuité** : garder un lien lisible entre intention, contexte, choix, changements, preuves et validation humaine — surtout quand un agent a fait une partie du travail.
+
+La série se construit au fil des articles de [L’Atelier du Vieux Castor](https://blog.mentursidae.net/).
 
 ## Le chemin
 
 ```text
-Besoin
+Décision de délégation
    ↓
 Readiness
    ↓
@@ -17,20 +21,31 @@ Validation
 Capitalisation
 ```
 
-Avant d’entrer dans ce chemin, l’équipe prend une décision explicite :
+Avant d’ouvrir un agent, l’équipe décide explicitement :
 
-> Devons-nous déléguer tout ou partie de cette tâche à un agent ?
+> Devons-nous déléguer tout ou partie de cette tâche — et jusqu’où ?
 
-## Commit #1 — Décider avant de déléguer
+Puis elle prépare la demande (Readiness) pour que l’agent puisse réussir sans inventer ce qui manque.
 
-Pour commencer :
+## État actuel
 
-1. choisissez une tâche réelle ;
-2. utilisez [`delegation/decision.md`](delegation/decision.md) ;
-3. décidez ce que vous déléguez, ce qui reste humain et comment le résultat sera vérifié ;
-4. conservez cette décision dans Git.
+| Étape | Contenu |
+| --- | --- |
+| Décision de délégation | [`delegation/decision.md`](delegation/decision.md) |
+| Readiness | [`skills/readiness/spec-readiness/`](skills/readiness/spec-readiness/) (PoC v0.1.0) |
+| Harness, preuves, mémoire | Places réservées — à venir |
 
-Les autres dossiers représentent pour l’instant une promesse. Ils seront enrichis au fil de la série d’articles consacrée à Golden Thread.
+## Commencer
+
+1. Choisissez une **tâche réelle**.
+2. Remplissez [`delegation/decision.md`](delegation/decision.md) : quoi déléguer, quoi garder humain, comment détecter une erreur.
+3. Si vous déléguez (en tout ou partie), passez la demande au skill [Spec Readiness](skills/readiness/spec-readiness/) pour exposer faits, ambiguïtés, contradictions et décisions requises — **sans** les combler en silence.
+4. Conservez ces traces dans Git.
+
+Articles utiles :
+
+- [Retrouver le fil quand on délègue à des agents IA](https://blog.mentursidae.net/posts/golden-thread-retrouver-le-fil/) — pourquoi le fil
+- [Demain matin, je commence par quoi ?](https://blog.mentursidae.net/posts/golden-thread-demain-matin/) — la décision avant la Readiness
 
 ## Structure
 
@@ -39,7 +54,10 @@ golden-thread/
 ├── README.md
 ├── delegation/
 │   └── decision.md
-├── readiness/
+├── skills/
+│   └── readiness/
+│       └── spec-readiness/   # skill agnostique (PoC)
+├── readiness/                # place réservée
 ├── harness/
 ├── proof/
 ├── memory/
@@ -53,8 +71,6 @@ golden-thread/
 - Une réponse convaincante doit rester vérifiable.
 - Les décisions et apprentissages utiles doivent revenir au collectif.
 
-## Prochaine étape
+## Suite
 
-Le prochain incrément du dépôt portera sur la **Readiness** :
-
-> Avons-nous préparé cette tâche suffisamment pour que l’agent puisse réussir ?
+Les prochains incréments porteront sur le **harnais**, les **preuves** et la **validation** — pour que le fil reste praticable une fois l’agent lancé.
