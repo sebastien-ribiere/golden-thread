@@ -1,0 +1,61 @@
+name: Agent guardrails
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  agent-boundaries:
+    name: agent-boundaries
+    if: startsWith(github.head_ref, 'agent/')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout de la branche proposée
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+
+      - name: Charger la branche de base
+        shell: bash
+        run: git fetch --no-tags origin "${{ github.base_ref }}"
+
+      - name: Vérifier les chemins interdits
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          changed_files="$(
+            git diff --name-only \
+              "origin/${{ github.base_ref }}...${{ github.event.pull_request.head.sha }}"
+          )"
+
+          echo "Fichiers modifiés :"
+          printf '%s\n' "$changed_files"
+
+          blocked_pattern='^(\.github/workflows/|infra/prod/|db/migrations/)'
+
+          if printf '%s\n' "$changed_files" | grep -E "$blocked_pattern"; then
+            echo "::error::La branche agent modifie au moins un chemin interdit."
+            exit 1
+          fi
+
+      - name: Vérifier la présence des preuves
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [[ ! -f docs/evidence.md ]]; then
+            echo "::error::Le fichier docs/evidence.md est absent."
+            exit 1
+          fi
+
+          if grep -q "À compléter" docs/evidence.md; then
+            echo "::error::Le fichier docs/evidence.md contient encore des éléments à compléter."
+            exit 1
+          fi

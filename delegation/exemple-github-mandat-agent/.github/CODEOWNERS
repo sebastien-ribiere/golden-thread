@@ -1,0 +1,13 @@
+# Remplacer les équipes fictives par les équipes réelles.
+
+# Le code applicatif doit être revu par l’équipe de développement.
+* @your-org/developers
+
+# Les zones sensibles nécessitent une revue spécialisée.
+/.github/ @your-org/platform-team
+/infra/ @your-org/platform-team
+/db/migrations/ @your-org/database-team
+
+# Le mandat lui-même reste sous responsabilité humaine.
+/AGENTS.md @your-org/platform-team
+/docs/agent-mandate.md @your-org/platform-team
