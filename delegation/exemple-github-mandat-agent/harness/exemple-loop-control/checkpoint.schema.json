@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Golden Thread loop checkpoint",
+  "type": "object",
+  "required": [
+    "iteration",
+    "objective",
+    "observed",
+    "reported"
+  ],
+  "properties": {
+    "iteration": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed": {
+      "type": "object",
+      "required": [
+        "failing_target_tests",
+        "passing_target_tests"
+      ],
+      "properties": {
+        "failing_target_tests": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "passing_target_tests": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "reported": {
+      "type": "object",
+      "required": [
+        "new_evidence",
+        "eliminated_hypotheses"
+      ],
+      "properties": {
+        "new_evidence": {
+          "type": "array"
+        },
+        "eliminated_hypotheses": {
+          "type": "array"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

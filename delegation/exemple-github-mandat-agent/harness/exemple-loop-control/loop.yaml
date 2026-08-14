@@ -1,0 +1,21 @@
+budget:
+  max_iterations: 12
+
+checkpoint:
+  every_iterations: 3
+
+progress:
+  observed:
+    - path: observed.failing_target_tests
+      change: decrease
+    - path: observed.passing_target_tests
+      change: increase
+
+  reported:
+    track:
+      - new_evidence
+      - eliminated_hypotheses
+    resets_stagnation: false
+
+stagnation:
+  checkpoints_without_observed_progress: 2
