@@ -8,7 +8,11 @@
   "reported": {
     "new_evidence": [],
     "eliminated_hypotheses": [
-      "mapping HTTP"
+      "validation métier"
+    ],
+    "remaining_hypotheses": [
+      "mapping HTTP",
+      "serializer"
     ]
   }
 }

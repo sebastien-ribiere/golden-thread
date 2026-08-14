@@ -5,16 +5,20 @@ checkpoint:
   every_iterations: 3
 
 progress:
+  # Invariant: only values collected by the harness under observed.*
+  # are allowed to reset the stagnation counter.
   observed:
     - path: observed.failing_target_tests
       change: decrease
     - path: observed.passing_target_tests
       change: increase
 
+  # Agent-reported signals are useful context, but never proof of observed progress.
   reported:
     track:
       - new_evidence
       - eliminated_hypotheses
+      - remaining_hypotheses
     resets_stagnation: false
 
 stagnation:

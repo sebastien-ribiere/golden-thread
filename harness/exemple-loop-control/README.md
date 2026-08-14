@@ -16,6 +16,16 @@ python loop_control.py fixtures/claimed-only
 pytest
 ```
 
+## Invariant de provenance
+
+Le PoC applique une règle stricte :
+
+> **seul un signal issu de `observed.*`, donc mesuré par le harness, peut remettre le compteur de stagnation à zéro.**
+
+Les champs de `reported` restent utiles pour comprendre la trajectoire de l'agent, mais ils ne deviennent jamais des preuves simplement parce qu'ils évoluent. Par exemple, passer de trois à une `remaining_hypotheses` reste une affirmation de l'agent tant qu'un mécanisme externe ne l'a pas vérifiée.
+
+La policy est validée au chargement : un signal `reported.*` placé par erreur dans `progress.observed` fait échouer le contrôleur immédiatement.
+
 ## Ce que démontre l'exemple
 
 - `PROGRESS_OBSERVED` : un signal mesuré évolue dans le sens attendu.

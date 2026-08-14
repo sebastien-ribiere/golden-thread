@@ -47,6 +47,12 @@
         },
         "eliminated_hypotheses": {
           "type": "array"
+        },
+        "remaining_hypotheses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       },
       "additionalProperties": true

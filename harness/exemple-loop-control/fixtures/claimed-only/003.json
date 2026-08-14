@@ -8,10 +8,15 @@
   "reported": {
     "new_evidence": [
       {
-        "claim": "Le serializer semble suspect",
+        "claim": "Le serializer semble être la dernière piste",
         "evidence_ref": "agent-note-009"
       }
     ],
-    "eliminated_hypotheses": []
+    "eliminated_hypotheses": [
+      "mapping HTTP"
+    ],
+    "remaining_hypotheses": [
+      "serializer"
+    ]
   }
 }
